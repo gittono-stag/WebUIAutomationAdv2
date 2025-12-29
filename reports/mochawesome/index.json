@@ -1,0 +1,354 @@
+{
+  "stats": {
+    "suites": 3,
+    "tests": 8,
+    "passes": 8,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-12-29T07:49:14.051Z",
+    "end": "2025-12-29T07:49:52.767Z",
+    "duration": 38716,
+    "testsRegistered": 8,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1711bd4a-b026-42e2-b5b8-a339fa34bdc3",
+      "title": "",
+      "fullFile": "D:\\MyGit\\WebUIAutomationAdv2\\tests\\test-sauce3.js",
+      "file": "\\tests\\test-sauce3.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "cec86ec9-4ac7-4693-9a41-7e6710f031e2",
+          "title": "SauceDemo - Single File POM + Visual Testing (2 pages)",
+          "fullFile": "D:\\MyGit\\WebUIAutomationAdv2\\tests\\test-sauce3.js",
+          "file": "\\tests\\test-sauce3.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+              "title": "Browser: chrome",
+              "fullFile": "D:\\MyGit\\WebUIAutomationAdv2\\tests\\test-sauce3.js",
+              "file": "\\tests\\test-sauce3.js",
+              "beforeHooks": [
+                {
+                  "title": "\"before each\" hook in \"Browser: chrome\"",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome \"before each\" hook in \"Browser: chrome\"",
+                  "timedOut": false,
+                  "duration": 1384,
+                  "state": null,
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "driver = await buildDriver(browser);\nloginPage = new LoginPage(driver);\ninventoryPage = new InventoryPage(driver);",
+                  "err": {},
+                  "uuid": "47ce272c-6092-4dba-a670-d771369344e0",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": true,
+                  "skipped": false
+                }
+              ],
+              "afterHooks": [
+                {
+                  "title": "\"after each\" hook in \"Browser: chrome\"",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome \"after each\" hook in \"Browser: chrome\"",
+                  "timedOut": false,
+                  "duration": 134,
+                  "state": null,
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (driver) await driver.quit();",
+                  "err": {},
+                  "uuid": "a740a37c-818d-4627-8e77-b14aed0377a7",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": true,
+                  "skipped": false
+                }
+              ],
+              "tests": [
+                {
+                  "title": "Login sukses",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome Login sukses",
+                  "timedOut": false,
+                  "duration": 1193,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\nconst visible = await inventoryPage.isCartVisible();\nassert.ok(visible);",
+                  "err": {},
+                  "uuid": "0392aafb-6ae2-47fc-9186-a35f0ccd11dd",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Sort produk A-Z",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome Sort produk A-Z",
+                  "timedOut": false,
+                  "duration": 1353,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\nawait inventoryPage.sortAZ();\nconst names = await inventoryPage.getItemNames();\nconst sorted = [...names].sort((a, b) => a.localeCompare(b));\nassert.deepStrictEqual(names, sorted);",
+                  "err": {},
+                  "uuid": "74b5dded-ee11-4106-9057-709a4892d92e",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Visual Testing - Login Page",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome Visual Testing - Login Page",
+                  "timedOut": false,
+                  "duration": 872,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nconst baseline = path.join(__dirname, 'baselines', browser, 'login.png');\nconst diff = path.join(__dirname, 'diffs', browser, 'login.diff.png');\n\n// set sensitivity perbedaan pixel yg di allow\nconst { mismatch } = await visualCompare(driver, baseline, diff, {\n  threshold: 0.1,\n  maxDiffPixels: 0\n});\nassert.strictEqual(mismatch, 0, `Login page mismatch pixels: ${mismatch}`);",
+                  "err": {},
+                  "uuid": "c9415f2f-1cfe-42c2-9aea-b615affe7939",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Visual Testing - Inventory Page (After Login)",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: chrome Visual Testing - Inventory Page (After Login)",
+                  "timedOut": false,
+                  "duration": 1392,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\n// Pastikan halaman inventory sudah stabil sebelum screenshot\nawait inventoryPage.waitReady();\nconst baseline = path.join(__dirname, 'baselines', browser, 'inventory.png');\nconst diff = path.join(__dirname, 'diffs', browser, 'inventory.diff.png');\nconst { mismatch } = await visualCompare(driver, baseline, diff, {\n  threshold: 0.1,\n  maxDiffPixels: 0\n});\nassert.strictEqual(mismatch, 0, `Inventory page mismatch pixels: ${mismatch}`);",
+                  "err": {},
+                  "uuid": "36709466-3d81-4c79-8b7d-6f3c79b57e1a",
+                  "parentUUID": "3ee64ee4-b67c-4755-9035-9688d09d6ca9",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "0392aafb-6ae2-47fc-9186-a35f0ccd11dd",
+                "74b5dded-ee11-4106-9057-709a4892d92e",
+                "c9415f2f-1cfe-42c2-9aea-b615affe7939",
+                "36709466-3d81-4c79-8b7d-6f3c79b57e1a"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4810,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 180000
+            },
+            {
+              "uuid": "24309b42-8591-4470-a208-fbc3dd25fc35",
+              "title": "Browser: firefox",
+              "fullFile": "D:\\MyGit\\WebUIAutomationAdv2\\tests\\test-sauce3.js",
+              "file": "\\tests\\test-sauce3.js",
+              "beforeHooks": [
+                {
+                  "title": "\"before each\" hook in \"Browser: firefox\"",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox \"before each\" hook in \"Browser: firefox\"",
+                  "timedOut": false,
+                  "duration": 3542,
+                  "state": null,
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "driver = await buildDriver(browser);\nloginPage = new LoginPage(driver);\ninventoryPage = new InventoryPage(driver);",
+                  "err": {},
+                  "uuid": "4197f068-5d10-44c5-b6a1-d7205d4900bf",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": true,
+                  "skipped": false
+                }
+              ],
+              "afterHooks": [
+                {
+                  "title": "\"after each\" hook in \"Browser: firefox\"",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox \"after each\" hook in \"Browser: firefox\"",
+                  "timedOut": false,
+                  "duration": 1317,
+                  "state": null,
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (driver) await driver.quit();",
+                  "err": {},
+                  "uuid": "1b15163a-50ac-411f-929e-74c19821b2fa",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": true,
+                  "skipped": false
+                }
+              ],
+              "tests": [
+                {
+                  "title": "Login sukses",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox Login sukses",
+                  "timedOut": false,
+                  "duration": 1023,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\nconst visible = await inventoryPage.isCartVisible();\nassert.ok(visible);",
+                  "err": {},
+                  "uuid": "febac63e-f1ce-48d6-9175-4c6629f27882",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Sort produk A-Z",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox Sort produk A-Z",
+                  "timedOut": false,
+                  "duration": 1506,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\nawait inventoryPage.sortAZ();\nconst names = await inventoryPage.getItemNames();\nconst sorted = [...names].sort((a, b) => a.localeCompare(b));\nassert.deepStrictEqual(names, sorted);",
+                  "err": {},
+                  "uuid": "3a216682-0b05-4b56-8144-c399537bcb94",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Visual Testing - Login Page",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox Visual Testing - Login Page",
+                  "timedOut": false,
+                  "duration": 693,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nconst baseline = path.join(__dirname, 'baselines', browser, 'login.png');\nconst diff = path.join(__dirname, 'diffs', browser, 'login.diff.png');\n\n// set sensitivity perbedaan pixel yg di allow\nconst { mismatch } = await visualCompare(driver, baseline, diff, {\n  threshold: 0.1,\n  maxDiffPixels: 0\n});\nassert.strictEqual(mismatch, 0, `Login page mismatch pixels: ${mismatch}`);",
+                  "err": {},
+                  "uuid": "cca46342-c95e-487b-971a-a2701eea439d",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Visual Testing - Inventory Page (After Login)",
+                  "fullTitle": "SauceDemo - Single File POM + Visual Testing (2 pages) Browser: firefox Visual Testing - Inventory Page (After Login)",
+                  "timedOut": false,
+                  "duration": 1168,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "await loginPage.openLogin();\nawait loginPage.login(USERNAME, PASSWORD);\n// Pastikan halaman inventory sudah stabil sebelum screenshot\nawait inventoryPage.waitReady();\nconst baseline = path.join(__dirname, 'baselines', browser, 'inventory.png');\nconst diff = path.join(__dirname, 'diffs', browser, 'inventory.diff.png');\nconst { mismatch } = await visualCompare(driver, baseline, diff, {\n  threshold: 0.1,\n  maxDiffPixels: 0\n});\nassert.strictEqual(mismatch, 0, `Inventory page mismatch pixels: ${mismatch}`);",
+                  "err": {},
+                  "uuid": "80d3839e-1137-482f-9890-e0363fafe4a0",
+                  "parentUUID": "24309b42-8591-4470-a208-fbc3dd25fc35",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "febac63e-f1ce-48d6-9175-4c6629f27882",
+                "3a216682-0b05-4b56-8144-c399537bcb94",
+                "cca46342-c95e-487b-971a-a2701eea439d",
+                "80d3839e-1137-482f-9890-e0363fafe4a0"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4390,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 180000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 180000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "index",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "reportFilename": "index",
+        "html": "true",
+        "json": "true",
+        "overwrite": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
